@@ -26,7 +26,7 @@ The repository has no automated test suite. Verify a change by running the engin
 - `shared/extract_video.py`: the engine.
 - `skills/`: `vask`, `vrefine`, `vdo`, `vqueue`, `vcompare`, and `vsteps`.
 - `readme.source.md`: README source. `README.md` is generated from it by readme-aura (`npx readme-aura build`, or the workflow on push). Never edit `README.md` by hand.
-- `assets/banner.svg`, `assets/workflow.svg`, and `assets/architecture.svg`: hero, animated workflow, and diagram. Self-contained SVGs. Update them when the skills or the engine change.
+- `assets/`: `banner.svg`, `features.svg`, `workflow.svg`, and `architecture.svg`. Self-contained SVGs. Update them when the skills or the engine change.
 - `.github/workflows/readme-aura.yml`: rebuilds `README.md` when `readme.source.md` changes.
 - `docs/engine.md`: engine reference.
 

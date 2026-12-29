@@ -7,22 +7,13 @@
 [![Engine](https://img.shields.io/badge/yt--dlp_%2B_faster--whisper-engine-3F3F46?style=flat-square&labelColor=18181B)](docs/engine.md)
 [![License](https://img.shields.io/github/license/kleos1337/video-skills?style=flat-square&labelColor=18181B&color=3F3F46)](LICENSE)
 
-> Claude Code skills that watch YouTube videos and apply them to your project. Paste a link: Claude reads the full transcript, captions or local Whisper, instead of guessing from the title.
+> Paste a YouTube link. Claude reads the whole talk and applies it to your project.
 
 Built by **[Kleos](https://github.com/kleos1337)**.
 
 ---
 
-## What is this?
-
-`video-skills` is a drop-in set of [Claude Code skills](https://docs.claude.com/en/docs/claude-code/skills) on top of one shared extraction engine, `shared/extract_video.py` (`yt-dlp` plus `faster-whisper`). It works with or without captions and can extract slide frames.
-
-Four layers stack:
-
-- **Route:** `/vask` reads the installed skills and your project, then tells you which command to run.
-- **Extract:** the engine turns a URL into `transcript.txt`, plus optional `slide_NNN.png` frames.
-- **Understand:** `/vrefine`, `/vsteps`, `/vcompare`, and `/vqueue` read the transcript. They produce a spec, a checklist, a comparison, or a library.
-- **Ship:** `/vdo` maps the video onto your files, implements it, and runs your tests.
+![Six commands: /vask picks the skill, /vrefine writes a spec, /vdo applies the video to your code, /vqueue extracts a list, /vcompare compares videos, /vsteps writes a checklist](assets/features.svg)
 
 ---
 
@@ -31,38 +22,26 @@ Four layers stack:
 ```powershell
 git clone https://github.com/kleos1337/video-skills.git
 cd video-skills
+powershell -ExecutionPolicy Bypass -File install.ps1   # Windows
+./install.sh                                           # Linux or macOS
 ```
 
-```powershell
-# Windows (junctions, no admin rights needed)
-powershell -ExecutionPolicy Bypass -File install.ps1
-```
-
-```bash
-# Linux / macOS
-./install.sh
-```
-
-Both installers link every skill into `~/.claude/skills/<skill>`, link `shared/` as `~/.claude/skills/yt-shared`, and build `shared/.venv`. Restart Claude Code, then ask for what you want:
-
-```text
-> /vask I have a talk on agent harnesses and want to use it in this repo
-
-Recommendation: /vrefine, then /vdo.
-  - Your goal is to build it, but the plan isn't settled yet.
-  - No docs/specs/ file exists, so there is nothing to execute.
-  - /vrefine closes the open questions first. Then /vdo builds from the spec.
-
-Run:  /vrefine https://www.youtube.com/watch?v=<id>
-```
-
-> The block above is an illustrative transcript, not recorded output.
+Restart Claude Code and run `/vask` with your goal or a link.
 
 ---
 
-## What's inside
+## How it works
 
-**6 skills**, each a folder under `skills/` with one `SKILL.md`:
+![Five steps: ask which skill fits, extract the transcript, read it, settle a spec, and ship the change with your tests](assets/workflow.svg)
+
+![A YouTube URL feeds extract_video.py, and five skills read the transcript it writes](assets/architecture.svg)
+
+---
+
+## Reference
+
+<details>
+<summary><b>Commands</b></summary>
 
 | Command | Role | Best for | Edits code |
 |---|---|---|---|
@@ -73,23 +52,10 @@ Run:  /vrefine https://www.youtube.com/watch?v=<id>
 | `/vcompare` | Compares 2+ videos: agreements, disagreements, a recommendation for your project. | Choosing between competing approaches. | ❌ |
 | `/vsteps` | Turns a tutorial into numbered steps with timestamps, commands, and gaps. | Following along without scrubbing the video. | ❌ |
 
-A typical flow: `/vqueue` to collect, `/vcompare` to choose, `/vrefine` to settle the spec, `/vdo` to build.
+</details>
 
----
-
-## How it works
-
-![How video-skills works: five steps from asking which skill fits to shipping the change with your tests](assets/workflow.svg)
-
-1. **Ask.** Run `/vask` with your goal or a link. It names the skill that fits and gives you the command. Skip this step if you already know the skill.
-2. **Extract.** The engine asks `yt-dlp` for captions and cleans them (timestamps, tags, repeated lines). If there are none, it downloads the audio and transcribes it with `faster-whisper` on CPU, with a `[mm:ss]` marker every 2 minutes.
-3. **Read.** The skill reads `transcript.txt`, and slides if you asked for them.
-4. **Settle.** `/vrefine` restates your goal, interviews you in rounds, and writes a spec for you to approve. Your code stays untouched.
-5. **Ship.** `/vdo` maps the video onto your files, implements the change, and runs your tests.
-
-Steps 4 and 5 are the path to code. `/vsteps`, `/vcompare`, and `/vqueue` stop earlier, with a checklist, a comparison, or a library. All five skills share the engine:
-
-![Architecture: a YouTube URL feeds extract_video.py, and five skills read the transcript it writes](assets/architecture.svg)
+<details>
+<summary><b>Engine options</b></summary>
 
 The engine, in one line:
 
@@ -107,9 +73,7 @@ shared/extract_video.py <URL> [--out DIR] [--slides] [--scene 0.3] [--model base
 
 Full reference: [docs/engine.md](docs/engine.md).
 
----
-
-## Examples
+</details>
 
 > The sessions below are illustrative. They show the shape of each flow, not recorded output.
 
@@ -182,40 +146,31 @@ Transcripts stay on disk. Next: /vcompare on items 1, 3, 5 (same topic).
 
 </details>
 
----
+<details>
+<summary><b>Scope</b></summary>
 
-## Scope
-
-### In scope
+**In scope**
 
 - Reading a video's full content (captions or local Whisper) and working from the transcript
 - Turning a video into a spec, a checklist, a comparison, or a transcript library
 - Applying a video to the current project, with your tests as the check
 
-### Out of scope (by design)
+**Out of scope (by design)**
 
 - **Downloading or redistributing videos.** The engine downloads media to a temp folder only to extract text and frames. It deletes the video file after extracting slides.
 - **Visual understanding beyond slide frames.** Skills read the transcript and the extracted `slide_NNN.png` files, not the live video.
 - **Guaranteed transcription accuracy.** Automatic transcripts misspell technical names. The skills flag doubtful terms instead of guessing.
 
----
+</details>
 
-## Requirements
-
-- [Claude Code](https://claude.com/claude-code)
-- Python 3.10 or newer. The installer builds a venv with `yt-dlp`, `faster-whisper`, and `av<17`.
-- `ffmpeg` (on Windows, `winget install Gyan.FFmpeg`. Elsewhere, use `brew` or `apt`.)
-- No GPU needed. Whisper runs on CPU.
-- Node.js 18 or newer to rebuild this README (`npx readme-aura build`). Only contributors need it.
-
----
-
-## Repository structure
+<details>
+<summary><b>Repository structure</b></summary>
 
 ```text
 video-skills/
 ├── assets/
 │   ├── banner.svg         Hero banner
+│   ├── features.svg       The six commands
 │   ├── workflow.svg       How-it-works storyboard, animated
 │   └── architecture.svg   Engine and skills diagram
 ├── docs/
@@ -240,19 +195,16 @@ video-skills/
     └── vsteps/            tutorial → steps
 ```
 
+</details>
+
 ---
 
-## Notes
+## Requirements
 
+- [Claude Code](https://claude.com/claude-code), Python 3.10 or newer, and `ffmpeg` (`winget install Gyan.FFmpeg`, `brew`, or `apt`)
+- No GPU: Whisper runs on CPU
 - The `SKILL.md` files use Windows paths. On other systems, replace `.venv\Scripts\python.exe` with `.venv/bin/python` and `%TEMP%` with `/tmp`.
-
----
-
-## If you use video-skills
-
-- **Add the topic:** put [`claude-skills`](https://github.com/topics/claude-skills) on your fork so others can find it.
-- **Found a bug?** Open an [issue](https://github.com/kleos1337/video-skills/issues). A one-liner helps.
-- **Built a skill?** See [CONTRIBUTING.md](CONTRIBUTING.md).
+- Contributing? See [CONTRIBUTING.md](CONTRIBUTING.md) or open an [issue](https://github.com/kleos1337/video-skills/issues)
 
 ---
 
