@@ -2,53 +2,24 @@
   <title>One engine, five ways to use it.</title>
   <desc>Three columns read left to right. Input: YouTube URL. Shared engine: extract_video.py, with captions from yt-dlp, Whisper as the fallback, and optional slides. Skills: vrefine, vdo, vqueue, vcompare, vsteps. Light travels along the links.</desc>
   <defs>
-    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.24"/>
-      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
-    </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#FF0000" stop-opacity="0.95"/>
-      <stop offset="0.6" stop-color="#FF0000" stop-opacity="0.25"/>
-      <stop offset="1" stop-color="#FF0000" stop-opacity="0.08"/>
-    </linearGradient>
-    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#141417"/>
-      <stop offset="1" stop-color="#0E0E11"/>
-    </linearGradient>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#232328"/>
-      <stop offset="1" stop-color="#18181B"/>
-    </linearGradient>
-    <linearGradient id="art" x1="1" y1="0" x2="0.25" y2="1">
-      <stop offset="0" stop-color="#FF0000" stop-opacity="0.95"/>
-      <stop offset="1" stop-color="#FF0000" stop-opacity="0.12"/>
-    </linearGradient>
-    <radialGradient id="spot" cx="0.5" cy="0" r="0.75">
-      <stop offset="0" stop-color="#FF0000" stop-opacity="0.34"/>
-      <stop offset="0.5" stop-color="#FF0000" stop-opacity="0.10"/>
-      <stop offset="1" stop-color="#FF0000" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="#FF0000" stop-opacity="0.34"/>
-      <stop offset="0.5" stop-color="#FF0000" stop-opacity="0.11"/>
-      <stop offset="1" stop-color="#FF0000" stop-opacity="0"/>
-    </radialGradient>
     <style>
       .sans{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif}
       .mono{font-family:"SF Mono","JetBrains Mono","Fira Code",Consolas,monospace}
       .h{font-size:30px;font-weight:600;letter-spacing:-0.02em;fill:#F5F5F7}
       .h2{font-size:30px;font-weight:600;letter-spacing:-0.02em;fill:#94949B}
-      .card{fill:url(#card);stroke:url(#hair);stroke-width:1}
-      .panel{fill:url(#panel);stroke:#FFFFFF;stroke-opacity:0.12;stroke-width:1}
-      .well{fill:#0B0B0E;stroke:#FFFFFF;stroke-opacity:0.12;stroke-width:1}
+      .card{fill:#121215;stroke:#242428;stroke-width:1}
+      .hot{fill:#FF4D45}
+      .on-hot .t,.on-hot .d,.on-hot .n{fill:#09090B}
+      .ring{fill:none;stroke:#FF4D45;stroke-width:2}
+      .panel{fill:#1C1C20}
+      .well{fill:#0B0B0E;stroke:#242428;stroke-width:1}
       .n{font-size:13px;fill:#94949B}
       .s{font-size:13px;fill:#F5F5F7}
       .m{font-size:13px;fill:#A1A1AA}
-      .a{fill:#FF0000}
-      .on{fill:#FF0000;fill-opacity:0.16;stroke:#FF0000;stroke-opacity:0.55;stroke-width:1}
-      .div{stroke:#FFFFFF;stroke-opacity:0.07}
-      .bone{fill:#FFFFFF;fill-opacity:0.14}
+      .a{fill:#FF4D45}
+      .on{fill:#FF4D45;fill-opacity:0.16;stroke:#FF4D45;stroke-opacity:0.55;stroke-width:1}
+      .div{stroke:#2C2C31}
+      .bone{fill:#3A3A40}
       .dot{fill:#4B4B53}
       .ico{fill:none;stroke:#D4D4D8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
       .ok{fill:#F5F5F7}
@@ -57,7 +28,7 @@
       .port{fill:#09090B;stroke:#8A8A93;stroke-width:1.5}
       .t{font-size:15px;font-weight:600;fill:#F5F5F7}
       .d{font-size:13px;fill:#A1A1AA}
-      .pulse{fill:none;stroke:#FF0000;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:30 200;stroke-dashoffset:30;opacity:0;animation:ar-flow 7s ease-in-out infinite}
+      .pulse{fill:none;stroke:#FF4D45;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:30 200;stroke-dashoffset:30;opacity:0;animation:ar-flow 7s ease-in-out infinite}
       .caret{animation:ar-caret 1.2s step-end infinite}
       @keyframes ar-flow{0%{stroke-dashoffset:30;opacity:1}20%{stroke-dashoffset:-100;opacity:1}20.1%,100%{stroke-dashoffset:-100;opacity:0}}
       @keyframes ar-caret{0%{opacity:1}50%{opacity:0}}
@@ -71,25 +42,25 @@
 
   <rect x="40.5" y="348.5" width="223" height="71" rx="14" class="card"/>
   <rect x="56.5" y="366.5" width="35" height="35" rx="10" class="panel"/><g transform="translate(64 374) scale(0.84)" class="ico"><path d="M8 5l11 7-11 7z"/></g>
-  <text x="104" y="380" class="sans t">YouTube URL</text><text x="104" y="401" class="sans d">One link per run</text>
-  <rect x="338.5" y="274.5" width="223" height="219" rx="14" class="card"/><rect x="338.5" y="274.5" width="223" height="219" rx="14" fill="url(#spot)"/><rect x="338.5" y="274.5" width="223" height="219" rx="14" fill="none" stroke="url(#edge)"/>
+  <g><text x="104" y="380" class="sans t">YouTube URL</text><text x="104" y="401" class="sans d">One link per run</text></g>
+  <rect x="338.5" y="274.5" width="223" height="219" rx="14" class="hot"/>
   <g transform="translate(354 290)"><rect x="0.5" y="0.5" width="191" height="127" rx="10" class="panel"/><text x="16" y="26" class="sans m">Captions</text><text x="176" y="26" text-anchor="end" class="sans s pop" style="animation-delay:0.3s">yt-dlp</text><path d="M1 42.5H191" class="div"/><text x="16" y="68" class="sans m">Fallback</text><text x="176" y="68" text-anchor="end" class="sans s pop" style="animation-delay:0.6s">Whisper</text><path d="M1 84.5H191" class="div"/><text x="16" y="110" class="sans m">Slides</text><text x="176" y="110" text-anchor="end" class="sans s pop" style="animation-delay:0.9s">optional</text></g>
-  <text x="358" y="448" class="sans t">extract_video.py</text><text x="358" y="469" class="sans d">Writes transcript.txt</text>
+  <g class="on-hot"><text x="358" y="448" class="sans t">extract_video.py</text><text x="358" y="469" class="sans d">Writes transcript.txt</text></g>
   <rect x="636.5" y="172.5" width="223" height="71" rx="14" class="card"/>
   <rect x="652.5" y="190.5" width="35" height="35" rx="10" class="panel"/><g transform="translate(660 198) scale(0.84)" class="ico"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6M9 17h3"/></g>
-  <text x="700" y="204" class="sans t">/vrefine</text><text x="700" y="225" class="sans d">Interview, then a spec</text>
+  <g><text x="700" y="204" class="sans t">/vrefine</text><text x="700" y="225" class="sans d">Interview, then a spec</text></g>
   <rect x="636.5" y="260.5" width="223" height="71" rx="14" class="card"/>
   <rect x="652.5" y="278.5" width="35" height="35" rx="10" class="panel"/><g transform="translate(660 286) scale(0.84)" class="ico"><path d="M9 8l-4 4 4 4M15 8l4 4-4 4M13.5 6l-3 12"/></g>
-  <text x="700" y="292" class="sans t">/vdo</text><text x="700" y="313" class="sans d">Video to tested code</text>
+  <g><text x="700" y="292" class="sans t">/vdo</text><text x="700" y="313" class="sans d">Video to tested code</text></g>
   <rect x="636.5" y="348.5" width="223" height="71" rx="14" class="card"/>
   <rect x="652.5" y="366.5" width="35" height="35" rx="10" class="panel"/><g transform="translate(660 374) scale(0.84)" class="ico"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g>
-  <text x="700" y="380" class="sans t">/vqueue</text><text x="700" y="401" class="sans d">Playlist to INDEX.md</text>
+  <g><text x="700" y="380" class="sans t">/vqueue</text><text x="700" y="401" class="sans d">Playlist to INDEX.md</text></g>
   <rect x="636.5" y="436.5" width="223" height="71" rx="14" class="card"/>
   <rect x="652.5" y="454.5" width="35" height="35" rx="10" class="panel"/><g transform="translate(660 462) scale(0.84)" class="ico"><path d="M4 6l5-2 6 2 5-2v14l-5 2-6-2-5 2z"/><path d="M9 4v14M15 6v14"/></g>
-  <text x="700" y="468" class="sans t">/vcompare</text><text x="700" y="489" class="sans d">2+ videos, one verdict</text>
+  <g><text x="700" y="468" class="sans t">/vcompare</text><text x="700" y="489" class="sans d">2+ videos, one verdict</text></g>
   <rect x="636.5" y="524.5" width="223" height="71" rx="14" class="card"/>
   <rect x="652.5" y="542.5" width="35" height="35" rx="10" class="panel"/><g transform="translate(660 550) scale(0.84)" class="ico"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></g>
-  <text x="700" y="556" class="sans t">/vsteps</text><text x="700" y="577" class="sans d">Tutorial to steps</text>
+  <g><text x="700" y="556" class="sans t">/vsteps</text><text x="700" y="577" class="sans d">Tutorial to steps</text></g>
   <text x="40" y="152" class="sans n">Input</text>
   <text x="338" y="152" class="sans n">Shared engine</text>
   <text x="636" y="152" class="sans n">Skills</text>
