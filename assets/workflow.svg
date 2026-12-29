@@ -32,7 +32,6 @@
       .a{fill:#FF4D45}
       .on{fill:#FF4D45;fill-opacity:0.16;stroke:#FF4D45;stroke-opacity:0.55;stroke-width:1}
       .div{stroke:#2C2C31}
-      .bone{fill:#3A3A40}
       .dot{fill:#4B4B53}
       .ico{fill:none;stroke:#D4D4D8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
       .ok{fill:#F5F5F7}
