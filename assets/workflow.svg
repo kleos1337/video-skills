@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 728" width="900" height="728" role="img" aria-label="Workflow of video-skills in five steps: ask which skill fits, extract the transcript, read it, settle a spec, and ship the change with your tests.">
+  <title>From a video to working code.</title>
+  <desc>Five cards in two rows, read left to right: Ask, Extract, Read, Settle, Ship. Each card shows a small scene of its step. A light pulse travels the path and spotlights each card in turn.</desc>
+  <defs>
+    <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.24"/>
+      <stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF0000" stop-opacity="0.95"/>
+      <stop offset="0.6" stop-color="#FF0000" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#FF0000" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#141417"/>
+      <stop offset="1" stop-color="#0E0E11"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232328"/>
+      <stop offset="1" stop-color="#18181B"/>
+    </linearGradient>
+    <linearGradient id="art" x1="1" y1="0" x2="0.25" y2="1">
+      <stop offset="0" stop-color="#FF0000" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FF0000" stop-opacity="0.12"/>
+    </linearGradient>
+    <radialGradient id="spot" cx="0.5" cy="0" r="0.75">
+      <stop offset="0" stop-color="#FF0000" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#FF0000" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#FF0000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FF0000" stop-opacity="0.34"/>
+      <stop offset="0.5" stop-color="#FF0000" stop-opacity="0.11"/>
+      <stop offset="1" stop-color="#FF0000" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      .sans{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,sans-serif}
+      .mono{font-family:"SF Mono","JetBrains Mono","Fira Code",Consolas,monospace}
+      .h{font-size:30px;font-weight:600;letter-spacing:-0.02em;fill:#F5F5F7}
+      .h2{font-size:30px;font-weight:600;letter-spacing:-0.02em;fill:#94949B}
+      .card{fill:url(#card);stroke:url(#hair);stroke-width:1}
+      .panel{fill:url(#panel);stroke:#FFFFFF;stroke-opacity:0.12;stroke-width:1}
+      .well{fill:#0B0B0E;stroke:#FFFFFF;stroke-opacity:0.12;stroke-width:1}
+      .n{font-size:13px;fill:#94949B}
+      .s{font-size:13px;fill:#F5F5F7}
+      .m{font-size:13px;fill:#A1A1AA}
+      .a{fill:#FF0000}
+      .on{fill:#FF0000;fill-opacity:0.16;stroke:#FF0000;stroke-opacity:0.55;stroke-width:1}
+      .div{stroke:#FFFFFF;stroke-opacity:0.07}
+      .bone{fill:#FFFFFF;fill-opacity:0.14}
+      .dot{fill:#4B4B53}
+      .ico{fill:none;stroke:#D4D4D8;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+      .ok{fill:#F5F5F7}
+      .tick{fill:none;stroke:#09090B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+      .flow{fill:none;stroke:#62626B;stroke-width:1.75}
+      .port{fill:#09090B;stroke:#8A8A93;stroke-width:1.5}
+      .t{font-size:18px;font-weight:600;letter-spacing:-0.01em;fill:#F5F5F7}
+      .d{font-size:14px;fill:#A1A1AA}
+      .pulse{fill:none;stroke:#FF0000;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:24 200;stroke-dashoffset:24;opacity:0;animation:wf-flow 12s linear infinite}
+      .lit{opacity:0;animation:wf-lit 12s ease-out infinite}
+      .pop{animation:wf-pop 12s ease-out infinite}
+      .caret{animation:wf-caret 1.2s step-end infinite}
+      @keyframes wf-flow{0%{stroke-dashoffset:24;opacity:1}6%{stroke-dashoffset:-100;opacity:1}6.1%,100%{stroke-dashoffset:-100;opacity:0}}
+      @keyframes wf-lit{0%{opacity:0}3%{opacity:1}14%{opacity:1}20%,100%{opacity:0}}
+      @keyframes wf-pop{0%{opacity:.15}3%,100%{opacity:1}}
+      @keyframes wf-caret{0%{opacity:1}50%{opacity:0}}
+      @media (prefers-reduced-motion: reduce){.pulse,.lit{animation:none;opacity:0}.pop,.caret{animation:none}}
+    </style>
+  </defs>
+
+  <rect width="900" height="728" fill="#09090B"/>
+  <text x="40" y="64" class="sans h">From a video to working code.</text>
+  <text x="40" y="100" class="sans h2">Five steps. You settle the spec.</text>
+
+  <rect x="40.5" y="136.5" width="259" height="255" rx="16" class="card"/><g class="lit" style="animation-delay:0s"><rect x="40.5" y="136.5" width="259" height="255" rx="16" fill="url(#spot)"/><rect x="40.5" y="136.5" width="259" height="255" rx="16" fill="none" stroke="url(#edge)"/></g>
+  <g transform="translate(64 160)"><rect x="0.5" y="0.5" width="211" height="127" rx="10" class="well"/><circle cx="16" cy="16" r="4" class="dot"/><circle cx="30" cy="16" r="4" class="dot"/><circle cx="44" cy="16" r="4" class="dot"/><path d="M1 32.5H211" class="div"/><text x="16" y="56" class="mono s"><tspan class="a">&gt;</tspan> /vask</text><rect x="16" y="68" width="8" height="16" class="a caret"/></g>
+  <text x="64" y="324" class="sans t">Ask</text><text x="276" y="324" text-anchor="end" class="mono n">1</text><text x="64" y="348" class="sans d">Tell it your goal. It names</text><text x="64" y="368" class="sans d">the right skill to run.</text>
+  <rect x="320.5" y="136.5" width="259" height="255" rx="16" class="card"/><g class="lit" style="animation-delay:2s"><rect x="320.5" y="136.5" width="259" height="255" rx="16" fill="url(#spot)"/><rect x="320.5" y="136.5" width="259" height="255" rx="16" fill="none" stroke="url(#edge)"/></g>
+  <g transform="translate(344 160)"><rect x="0.5" y="0.5" width="211" height="127" rx="10" class="panel"/><text x="16" y="37" class="sans m">Captions</text><text x="196" y="37" text-anchor="end" class="sans s pop" style="animation-delay:2.3s">yt-dlp</text><path d="M1 64.5H211" class="div"/><text x="16" y="101" class="sans m">No captions</text><text x="196" y="101" text-anchor="end" class="sans s pop" style="animation-delay:2.6s">Whisper</text></g>
+  <text x="344" y="324" class="sans t">Extract</text><text x="556" y="324" text-anchor="end" class="mono n">2</text><text x="344" y="348" class="sans d">Takes the captions, or</text><text x="344" y="368" class="sans d">transcribes the audio locally.</text>
+  <rect x="600.5" y="136.5" width="259" height="255" rx="16" class="card"/><g class="lit" style="animation-delay:4s"><rect x="600.5" y="136.5" width="259" height="255" rx="16" fill="url(#spot)"/><rect x="600.5" y="136.5" width="259" height="255" rx="16" fill="none" stroke="url(#edge)"/></g>
+  <g transform="translate(624 160)"><rect x="0.5" y="0.5" width="211" height="127" rx="10" class="panel"/><g class="pop" style="animation-delay:4.2s"><path d="M17 14h6l4 4v10H17z" class="ico"/><text x="38" y="26" class="mono s">transcript.txt</text></g><path d="M1 42.5H211" class="div"/><g class="pop" style="animation-delay:4.4s"><path d="M17 56h6l4 4v10H17z" class="ico"/><text x="38" y="68" class="mono s">slide_001.png</text></g><path d="M1 84.5H211" class="div"/><g class="pop" style="animation-delay:4.6s"><path d="M17 98h6l4 4v10H17z" class="ico"/><text x="38" y="110" class="mono s">slide_002.png</text></g></g>
+  <text x="624" y="324" class="sans t">Read</text><text x="836" y="324" text-anchor="end" class="mono n">3</text><text x="624" y="348" class="sans d">The full transcript, plus</text><text x="624" y="368" class="sans d">slides when you ask for them.</text>
+  <rect x="40.5" y="432.5" width="399" height="255" rx="16" class="card"/><g class="lit" style="animation-delay:6s"><rect x="40.5" y="432.5" width="399" height="255" rx="16" fill="url(#spot)"/><rect x="40.5" y="432.5" width="399" height="255" rx="16" fill="none" stroke="url(#edge)"/></g>
+  <g transform="translate(100 456)"><rect x="0.5" y="0.5" width="279" height="127" rx="10" class="panel"/><path d="M16 20h10M16 25h6" class="ico"/><text x="36" y="28" class="sans m">Goal and problem</text><path d="M16 48h10M16 53h6" class="ico"/><text x="36" y="56" class="sans m">File-by-file plan</text><rect x="16" y="80" width="248" height="32" rx="8" class="a"/><text x="140" y="101" text-anchor="middle" class="sans" font-size="13" font-weight="600" fill="#09090B">Approve spec</text></g>
+  <text x="64" y="620" class="sans t">Settle</text><text x="416" y="620" text-anchor="end" class="mono n">4</text><text x="64" y="644" class="sans d">/vrefine interviews you in rounds and writes</text><text x="64" y="664" class="sans d">the spec. No code changes yet.</text>
+  <rect x="460.5" y="432.5" width="399" height="255" rx="16" class="card"/><g><rect x="460.5" y="432.5" width="399" height="255" rx="16" fill="url(#spot)"/><rect x="460.5" y="432.5" width="399" height="255" rx="16" fill="none" stroke="url(#edge)"/></g>
+  <g transform="translate(520 456)"><rect x="0.5" y="0.5" width="279" height="127" rx="10" class="panel"/><g class="pop" style="animation-delay:8.2s"><circle cx="24" cy="21" r="8" class="ok"/><path d="M20.5 21l2.5 2.5 4.5-5" class="tick"/></g><text x="44" y="26" class="sans s">Plan mapped to files</text><path d="M1 42.5H279" class="div"/><g class="pop" style="animation-delay:8.4s"><circle cx="24" cy="63" r="8" class="ok"/><path d="M20.5 63l2.5 2.5 4.5-5" class="tick"/></g><text x="44" y="68" class="sans s">Change implemented</text><path d="M1 84.5H279" class="div"/><g class="pop" style="animation-delay:8.6s"><circle cx="24" cy="105" r="8" class="ok"/><path d="M20.5 105l2.5 2.5 4.5-5" class="tick"/></g><text x="44" y="110" class="sans s">Project tests run</text></g>
+  <text x="484" y="620" class="sans t">Ship</text><text x="836" y="620" text-anchor="end" class="mono n">5</text><text x="484" y="644" class="sans d">/vdo applies the video to your project</text><text x="484" y="664" class="sans d">and reports the real test results.</text>
+  <path d="M300 224H320" class="flow"/><path d="M300 224H320" class="pulse" pathLength="100" style="animation-delay:1.3s"/><circle cx="300" cy="224" r="3.5" class="port"/><circle cx="320" cy="224" r="3.5" class="port"/>
+  <path d="M580 224H600" class="flow"/><path d="M580 224H600" class="pulse" pathLength="100" style="animation-delay:3.3s"/><circle cx="580" cy="224" r="3.5" class="port"/><circle cx="600" cy="224" r="3.5" class="port"/>
+  <path d="M730 392V400Q730 412 718 412H252Q240 412 240 424V432" class="flow"/><path d="M730 392V400Q730 412 718 412H252Q240 412 240 424V432" class="pulse" pathLength="100" style="animation-delay:5.3s"/><circle cx="730" cy="392" r="3.5" class="port"/><circle cx="240" cy="432" r="3.5" class="port"/>
+  <path d="M440 520H460" class="flow"/><path d="M440 520H460" class="pulse" pathLength="100" style="animation-delay:7.3s"/><circle cx="440" cy="520" r="3.5" class="port"/><circle cx="460" cy="520" r="3.5" class="port"/>
+</svg>

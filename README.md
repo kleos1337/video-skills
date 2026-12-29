@@ -79,12 +79,17 @@ A typical flow: `/vqueue` to collect, `/vcompare` to choose, `/vrefine` to settl
 
 ## How it works
 
-![How video-skills works: URL to engine to skills](assets/architecture.svg)
+![How video-skills works: five steps from asking which skill fits to shipping the change with your tests](assets/workflow.svg)
 
-1. You give a skill a YouTube URL.
-2. The engine asks `yt-dlp` for captions. If they exist, it cleans the VTT (timestamps, tags, repeated lines).
-3. If there are no captions, it downloads the audio and transcribes it with `faster-whisper` on CPU, with a `[mm:ss]` marker every 2 minutes.
-4. The skill reads `transcript.txt` in full (and slides, if you asked for them) and produces its result.
+1. **Ask.** Run `/vask` with your goal or a link. It names the skill that fits and gives you the command. Skip this step if you already know the skill.
+2. **Extract.** The engine asks `yt-dlp` for captions and cleans them (timestamps, tags, repeated lines). If there are none, it downloads the audio and transcribes it with `faster-whisper` on CPU, with a `[mm:ss]` marker every 2 minutes.
+3. **Read.** The skill reads `transcript.txt`, and slides if you asked for them.
+4. **Settle.** `/vrefine` restates your goal, interviews you in rounds, and writes a spec for you to approve. Your code stays untouched.
+5. **Ship.** `/vdo` maps the video onto your files, implements the change, and runs your tests.
+
+Steps 4 and 5 are the path to code. `/vsteps`, `/vcompare`, and `/vqueue` stop earlier, with a checklist, a comparison, or a library. All five skills share the engine:
+
+![Architecture: a YouTube URL feeds extract_video.py, and five skills read the transcript it writes](assets/architecture.svg)
 
 The engine, in one line:
 
@@ -211,7 +216,8 @@ Transcripts stay on disk. Next: /vcompare on items 1, 3, 5 (same topic).
 video-skills/
 ├── assets/
 │   ├── banner.svg         Hero banner
-│   └── architecture.svg   How-it-works diagram
+│   ├── workflow.svg       How-it-works storyboard, animated
+│   └── architecture.svg   Engine and skills diagram
 ├── docs/
 │   └── engine.md          Engine reference
 ├── .github/
